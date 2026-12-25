@@ -5,28 +5,44 @@
 <app-ganesh-reveal />
 
 <!-- 1c. Siricilla Ka Raja — this year's feature photograph -->
-<app-raja-feature />
+@if (show.rajaFeature) {
+  <app-raja-feature />
+}
 
 <!-- 1d. This year's Ganesh — photos from the workshop to the mandap -->
-<app-this-year-ganesh />
+@if (show.thisYearGanesh) {
+  <app-this-year-ganesh />
+}
 
 <!-- 2 & 3. Festival introduction + highlights -->
-<app-festival-intro />
+@if (show.festivalIntro) {
+  <app-festival-intro />
+}
 
 <!-- 4. Announcements -->
-<app-announcements-preview />
+@if (show.announcements) {
+  <app-announcements-preview />
+}
 
 <!-- 4b. Ganga Harathi — this year's photos and the daily timings -->
-<app-ganga-harathi-showcase />
+@if (show.gangaHarathi) {
+  <app-ganga-harathi-showcase />
+}
 
 <!-- 5. Upcoming events -->
-<app-events-preview />
+@if (show.events) {
+  <app-events-preview />
+}
 
 <!-- 6. Schedule preview -->
-<app-schedule-preview />
+@if (show.schedule) {
+  <app-schedule-preview />
+}
 
 <!-- 7. Gallery preview -->
-<app-gallery-preview />
+@if (show.galleryPreview) {
+  <app-gallery-preview />
+}
 
 <!--
   Kids Zone — hidden while KIDS_ENABLED is false.
@@ -37,61 +53,69 @@
 }
 
 <!-- 9. Sponsors -->
-<app-sponsors-preview />
+@if (show.sponsors) {
+  <app-sponsors-preview />
+}
 
-<!-- 10. The people behind the festival -->
-<section class="hm-people akm-section akm-section--tint" aria-labelledby="hm-people-title">
-  <div class="akm-container">
-    <div class="akm-section-head akm-section-head--center" akmReveal>
-      <span class="akm-eyebrow">
-        <i class="fa-solid fa-people-group" aria-hidden="true"></i>
-        The people
-      </span>
-      <h2 id="hm-people-title">Behind the Festival</h2>
-      <p>A volunteer committee and six seva teams — nobody here is paid.</p>
-      <div class="akm-rule"></div>
-    </div>
-
-    <div class="hm-people__block">
-      <div class="hm-people__bar" akmReveal>
-        <h3>Committee</h3>
-        <a class="akm-link" routerLink="/committee">
-          Full committee
-          <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
-        </a>
+@if (show.people) {
+  <!-- 10. The people behind the festival -->
+  <section class="hm-people akm-section akm-section--tint" aria-labelledby="hm-people-title">
+    <div class="akm-container">
+      <div class="akm-section-head akm-section-head--center" akmReveal>
+        <span class="akm-eyebrow">
+          <i class="fa-solid fa-people-group" aria-hidden="true"></i>
+          The people
+        </span>
+        <h2 id="hm-people-title">Behind the Festival</h2>
+        <p>A volunteer committee and six seva teams — nobody here is paid.</p>
+        <div class="akm-rule"></div>
       </div>
-      <app-people-grid
-        [people]="committee"
-        icon="fa-solid fa-people-group"
-        emptyText="This year's committee is being confirmed."
-      />
-    </div>
 
-    <div class="hm-people__block">
-      <div class="hm-people__bar" akmReveal>
-        <h3>Seva Teams</h3>
-        <a class="akm-link" routerLink="/volunteers">
-          All volunteers
-          <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
-        </a>
+      <div class="hm-people__block">
+        <div class="hm-people__bar" akmReveal>
+          <h3>Committee</h3>
+          <a class="akm-link" routerLink="/committee">
+            Full committee
+            <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+          </a>
+        </div>
+        <app-people-grid
+          [people]="committee"
+          icon="fa-solid fa-people-group"
+          emptyText="This year's committee is being confirmed."
+        />
       </div>
-      <app-people-grid
-        [people]="volunteers"
-        icon="fa-solid fa-hands-holding-circle"
-        emptyText="This year's seva teams are being formed."
-      />
+
+      <div class="hm-people__block">
+        <div class="hm-people__bar" akmReveal>
+          <h3>Seva Teams</h3>
+          <a class="akm-link" routerLink="/volunteers">
+            All volunteers
+            <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+          </a>
+        </div>
+        <app-people-grid
+          [people]="volunteers"
+          icon="fa-solid fa-hands-holding-circle"
+          emptyText="This year's seva teams are being formed."
+        />
+      </div>
     </div>
-  </div>
-</section>
+  </section>
+}
 
 <!--
   11. Support QR — hidden while SUPPORT_QR_ENABLED is false.
   The component is untouched; only this guard keeps it off the page.
 -->
-<app-support-qr />
+@if (supportQrEnabled) {
+  <app-support-qr />
+}
 
 <!-- 12. Where to find the mandap -->
 <app-location-section />
 
 <!-- 13. Send us a message -->
-<app-message-form />
+@if (show.messageForm) {
+  <app-message-form />
+}

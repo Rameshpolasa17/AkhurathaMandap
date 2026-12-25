@@ -91,7 +91,7 @@ export const MOCK_FAQS: Faq[] = [
     faqId: 1,
     question: 'What are the darshan timings?',
     answer:
-      'The mandap is open from 6:00 AM to 9:00 PM every day of the festival. Aarti is performed at 6:30 AM, 12:00 PM and 7:30 PM.',
+      'The mandap is open from 6:00 AM to 9:00 PM every day of the festival. Ganga Harathi is at 7:30 PM every evening.',
     category: 'General',
   },
   {

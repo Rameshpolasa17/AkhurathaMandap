@@ -27,7 +27,7 @@ export const MOCK_ANNOUNCEMENTS: Announcement[] = [
     announcementId: 1,
     title: 'Ganga Harathi — every evening',
     description:
-      'The Ganga Harathi is performed at the mandap every evening of the festival, between 7:30 PM and 8:30 PM. Everyone is welcome to join.',
+      'Ganga Harathi at the mandap every evening, 7:30 to 8:30 PM. Everyone is welcome.',
     imageUrl: 'assets/images/ganaga harti.jpg',
     category: 'Ganga Harathi',
     publishDate: PUBLISHED,
@@ -42,7 +42,7 @@ export const MOCK_ANNOUNCEMENTS: Announcement[] = [
     announcementId: 2,
     title: 'Laddu Velam',
     description:
-      'The traditional laddu auction takes place at the mandap, Register on WhatsApp from the Events page if you would like to take part.',
+      'Laddu auction at the mandap. To take part, register on WhatsApp from the Events page.',
     imageUrl: 'assets/images/laddu-velam-2026.jpg',
     category: 'Laddu Velam',
     publishDate: PUBLISHED,
@@ -57,7 +57,7 @@ export const MOCK_ANNOUNCEMENTS: Announcement[] = [
     announcementId: 3,
     title: 'Lucky Draw at the mandap',
     description:
-      'The mandap Lucky Draw is held at the mandap. Entries can be registered on WhatsApp from the Events page.',
+      'Lucky Draw at the mandap. Register your entry on WhatsApp from the Events page.',
     imageUrl: 'assets/images/IMG_20250905_223932.jpg',
     category: 'Lucky Draw',
     publishDate: PUBLISHED,

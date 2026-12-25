@@ -23,11 +23,16 @@
             }
           </div>
         }
+        @if (typing()) {
+          <div class="chat__msg chat__typing" aria-label="Typing">
+            <span></span><span></span><span></span>
+          </div>
+        }
       </div>
 
       <div class="chat__chips">
-        @for (suggestion of suggestions; track suggestion) {
-          <button type="button" (click)="send(suggestion)">{{ suggestion }}</button>
+        @for (suggestion of suggestions; track suggestion; let i = $index) {
+          <button type="button" [style.--i]="i" (click)="send(suggestion)">{{ suggestion }}</button>
         }
       </div>
 
@@ -60,11 +65,16 @@
     #toggleButton
     type="button"
     class="chat__toggle"
+    [class.chat__toggle--nudge]="nudge()"
     aria-controls="chat-panel"
     [attr.aria-expanded]="open()"
     [attr.aria-label]="open() ? 'Close chat' : 'Open chat'"
     (click)="toggle()"
   >
-    <i [class]="open() ? 'fa-solid fa-xmark' : 'fa-solid fa-comments'" aria-hidden="true"></i>
+    <i
+      [class]="open() ? 'fa-solid fa-xmark' : 'fa-solid fa-comments'"
+      [class.chat__icon-swap]="true"
+      aria-hidden="true"
+    ></i>
   </button>
 </div>

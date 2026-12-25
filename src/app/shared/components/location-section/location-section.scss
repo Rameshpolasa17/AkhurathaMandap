@@ -1,9 +1,6 @@
 .loc {
   position: relative;
-  background:
-    radial-gradient(900px 420px at 8% 0%, rgba(255, 152, 0, 0.1), transparent 62%),
-    radial-gradient(800px 400px at 95% 100%, rgba(139, 30, 36, 0.09), transparent 60%),
-    var(--akm-grad-cream);
+  background: var(--akm-cream);
 }
 
 .loc__orb {
@@ -81,31 +78,13 @@
   border-radius: var(--akm-r-xl);
   background: var(--akm-white);
   border: 1px solid var(--akm-border);
-  box-shadow: var(--akm-shadow-md);
   overflow: hidden;
-  transition:
-    transform var(--akm-t),
-    box-shadow var(--akm-t),
-    border-color var(--akm-t);
 
-  /* Gold cap across the top edge. */
-  &::before {
-    content: '';
-    position: absolute;
-    inset: 0 0 auto 0;
-    height: 4px;
-    background: var(--akm-grad-accent);
-  }
-
-  &:hover {
-    transform: translateY(-6px);
-    box-shadow: var(--akm-shadow-lg);
-    border-color: rgba(255, 152, 0, 0.34);
-  }
 }
 
 /* A warm glow that drifts in behind the card on hover. */
 .loc__card-glow {
+  display: none;
   position: absolute;
   top: -120px;
   right: -120px;

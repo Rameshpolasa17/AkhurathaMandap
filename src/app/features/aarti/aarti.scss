@@ -21,7 +21,7 @@
   margin-bottom: 18px;
   border-radius: var(--akm-r-pill);
   border: 1px solid var(--akm-border);
-  background: rgba(255, 253, 249, 0.92);
+  background: color-mix(in srgb, var(--akm-cream-soft) 92%, transparent);
   backdrop-filter: blur(10px);
   box-shadow: var(--akm-shadow-md);
 }

@@ -4,6 +4,7 @@ import { filter } from 'rxjs/operators';
 
 import { APP_CONFIG } from '@core/config/app.config';
 import { MAIN_NAV, NavLink, visibleLinks } from '@core/config/navigation';
+import { ThemeService } from '@core/services/theme.service';
 
 @Component({
   selector: 'app-header',
@@ -14,6 +15,7 @@ import { MAIN_NAV, NavLink, visibleLinks } from '@core/config/navigation';
 })
 export class Header {
   private router = inject(Router);
+  readonly themeService = inject(ThemeService);
 
   readonly mandapName = APP_CONFIG.mandapName;
   readonly festivalName = APP_CONFIG.festivalName;

@@ -22,7 +22,20 @@
     <link
       href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Poppins:wght@300;400;500;600;700;800&display=swap"
       rel="stylesheet"
-    />  </head>
+    />
+    <!-- Apply the saved or system theme before first paint (see ThemeService). -->
+    <script>
+      (function () {
+        if (location.pathname.indexOf('/admin') === 0) return;
+        var t = null;
+        try { t = localStorage.getItem('akm-theme'); } catch (e) {}
+        if (t !== 'dark' && t !== 'light') {
+          t = window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        }
+        document.documentElement.setAttribute('data-theme', t);
+      })();
+    </script>
+  </head>
   <body>
     <app-root></app-root>
   </body>

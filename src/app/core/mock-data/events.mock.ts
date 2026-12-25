@@ -22,7 +22,7 @@ export const MOCK_EVENTS: Event[] = [
     eventId: 1,
     title: 'First Pooja',
     description:
-      'Ganesh Chaturthi at Akhuratha Mandap — the idol is installed and the first pooja of the festival is offered.',
+      'Ganesh Chaturthi. The idol is installed and the first pooja is done.',
     location: 'Akhuratha Mandap',
     imageUrl: 'assets/images/IMG_20250903_153924.jpg',
     startDate: at(14, 9),
@@ -39,7 +39,7 @@ export const MOCK_EVENTS: Event[] = [
   {
     eventId: 2,
     title: 'Ganga Harathi',
-    description: 'The evening harathi, performed every day of the festival.',
+    description: 'Harathi every evening of the festival.',
     location: 'Akhuratha Mandap',
     imageUrl: 'assets/images/ganaga harti.jpg',
     startDate: at(14, 19, 30),
@@ -57,7 +57,7 @@ export const MOCK_EVENTS: Event[] = [
   {
     eventId: 3,
     title: 'Laddu Velam',
-    description: 'The traditional laddu auction at the mandap.',
+    description: 'Laddu auction at the mandap.',
     location: 'Akhuratha Mandap',
     imageUrl: 'assets/images/laddu-velam-2026.jpg',
     imageFit: 'contain',
@@ -110,7 +110,7 @@ export const MOCK_EVENTS: Event[] = [
   {
     eventId: 6,
     title: 'Nimarjanam',
-    description: 'The farewell procession and immersion on the final day of the festival.',
+    description: 'Procession and immersion on the last day.',
     location: 'From Akhuratha Mandap',
     imageUrl: 'assets/images/IMG_20250907_044558.jpg',
     startDate: at(25, 9),

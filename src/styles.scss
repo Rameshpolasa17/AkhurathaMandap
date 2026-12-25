@@ -13,6 +13,12 @@
   --akm-maroon-700: #8b1e24;
   --akm-maroon-600: #a51e27;
 
+  /* Solid brand fills behind white text. These stay deep maroon in both
+     themes, while the maroon-* tokens above lighten for text in dark mode. */
+  --akm-fill-900: #5c0000;
+  --akm-fill-800: #7a0000;
+  --akm-fill-700: #8b1e24;
+
   /* --- Accent: gold / marigold --- */
   --akm-accent-600: #e8890c;
   --akm-accent-500: #ff9800;
@@ -39,26 +45,26 @@
   --akm-border-on-dark: rgba(255, 255, 255, 0.16);
 
   /* --- Gradients --- */
-  --akm-grad-brand: linear-gradient(135deg, #5c0000 0%, #8b1e24 55%, #a51e27 100%);
-  --akm-grad-accent: linear-gradient(135deg, #ff9800 0%, #ffc107 100%);
-  --akm-grad-cream: linear-gradient(180deg, #fffdf9 0%, #fff8ef 100%);
+  --akm-grad-brand: #7a0f14;
+  --akm-grad-accent: #e8890c;
+  --akm-grad-cream: #fffdf9;
 
   /* --- Elevation --- */
-  --akm-shadow-sm: 0 2px 8px rgba(45, 36, 27, 0.06);
-  --akm-shadow-md: 0 10px 28px rgba(45, 36, 27, 0.09);
-  --akm-shadow-lg: 0 22px 60px rgba(45, 36, 27, 0.14);
-  --akm-shadow-brand: 0 18px 40px rgba(139, 30, 36, 0.26);
-  --akm-shadow-accent: 0 14px 32px rgba(255, 152, 0, 0.3);
+  --akm-shadow-sm: 0 1px 2px rgba(45, 36, 27, 0.08);
+  --akm-shadow-md: 0 4px 14px rgba(45, 36, 27, 0.08);
+  --akm-shadow-lg: 0 8px 24px rgba(45, 36, 27, 0.12);
+  --akm-shadow-brand: none;
+  --akm-shadow-accent: none;
 
   /* --- Radii --- */
-  --akm-r-sm: 10px;
-  --akm-r-md: 16px;
-  --akm-r-lg: 22px;
-  --akm-r-xl: 30px;
+  --akm-r-sm: 4px;
+  --akm-r-md: 6px;
+  --akm-r-lg: 8px;
+  --akm-r-xl: 12px;
   --akm-r-pill: 999px;
 
   /* --- Rhythm --- */
-  --akm-section-y: 96px;
+  --akm-section-y: 72px;
   --akm-gap: 26px;
   --akm-container: 1240px;
 
@@ -76,6 +82,59 @@
   --dark: var(--akm-ink);
   --white: var(--akm-white);
   --radius: var(--akm-r-lg);
+
+  color-scheme: light;
+}
+
+/* ==========================================================================
+   DARK THEME
+   Set by ThemeService as <html data-theme="dark">. Only tokens change, so
+   every component built on them follows automatically.
+   ========================================================================== */
+
+:root[data-theme='dark'] {
+  color-scheme: dark;
+
+  /* Brand reds lighten so headings and links stay readable on dark ground. */
+  --akm-maroon-900: #ffc2b8;
+  --akm-maroon-800: #ffab9f;
+  --akm-maroon-700: #f59488;
+  --akm-maroon-600: #ff8a80;
+
+  --akm-accent-600: #ffad42;
+  --akm-gold-soft: #5a4422;
+
+  /* Surfaces: warm near-black, stepping lighter as they rise. */
+  --akm-cream: #16100d;
+  --akm-cream-soft: #1c1411;
+  --akm-white: #231915;
+  --akm-surface-tint: #2c201a;
+
+  --akm-ink: #f4ebe0;
+  --akm-ink-muted: #cbbdaf;
+  --akm-ink-soft: #a5978a;
+
+  --akm-border: rgba(255, 214, 170, 0.1);
+  --akm-border-strong: rgba(255, 214, 170, 0.2);
+
+  --akm-grad-cream: #1c1411;
+
+  --akm-shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.3);
+  --akm-shadow-md: 0 10px 28px rgba(0, 0, 0, 0.38);
+  --akm-shadow-lg: 0 22px 60px rgba(0, 0, 0, 0.5);
+  --akm-shadow-brand: 0 18px 40px rgba(0, 0, 0, 0.45);
+  --akm-shadow-accent: 0 14px 32px rgba(255, 152, 0, 0.18);
+}
+
+/* Smooth the switch itself, without animating anything on first paint. */
+:root.akm-theme-switching,
+:root.akm-theme-switching *,
+:root.akm-theme-switching *::before,
+:root.akm-theme-switching *::after {
+  transition:
+    background-color 0.3s ease,
+    border-color 0.3s ease,
+    color 0.3s ease !important;
 }
 
 /* ==========================================================================
@@ -153,7 +212,7 @@ button {
   z-index: 2000;
   padding: 12px 22px;
   border-radius: var(--akm-r-pill);
-  background: var(--akm-maroon-800);
+  background: var(--akm-fill-800);
   color: #fff;
   font-weight: 600;
   transition: top var(--akm-t-fast);
@@ -188,7 +247,7 @@ button {
 }
 
 ::-webkit-scrollbar-thumb {
-  background: linear-gradient(var(--akm-maroon-700), var(--akm-accent-600));
+  background: var(--akm-border-strong);
   border-radius: var(--akm-r-pill);
 }
 
@@ -216,10 +275,7 @@ button {
 }
 
 .akm-section--tint {
-  background:
-    radial-gradient(1100px 460px at 12% -10%, rgba(255, 152, 0, 0.11), transparent 62%),
-    radial-gradient(900px 420px at 92% 8%, rgba(139, 30, 36, 0.09), transparent 60%),
-    var(--akm-cream);
+  background: var(--akm-surface-tint);
 }
 
 .akm-section--brand {
@@ -228,7 +284,7 @@ button {
 }
 
 .akm-section--brand .akm-section-head h2 {
-  color: var(--akm-white);
+  color: #fff;
 }
 
 .akm-section--brand .akm-section-head p {
@@ -236,9 +292,7 @@ button {
 }
 
 .akm-section--brand .akm-eyebrow {
-  background: rgba(255, 255, 255, 0.14);
   color: var(--akm-accent-400);
-  border-color: var(--akm-border-on-dark);
 }
 
 /* ==========================================================================
@@ -249,20 +303,22 @@ button {
   display: inline-flex;
   align-items: center;
   gap: 9px;
-  padding: 7px 18px;
-  border-radius: var(--akm-r-pill);
-  border: 1px solid rgba(255, 152, 0, 0.3);
-  background: rgba(255, 152, 0, 0.12);
+  padding: 0;
   color: var(--akm-accent-600);
-  font-size: 0.76rem;
+  font-size: 0.78rem;
   font-weight: 600;
-  letter-spacing: 0.13em;
+  letter-spacing: 0.1em;
   text-transform: uppercase;
+
+  /* The icon badge was decoration; the label says it already. */
+  i {
+    display: none;
+  }
 }
 
 .akm-section-head {
   max-width: 720px;
-  margin-bottom: 56px;
+  margin-bottom: 40px;
 
   h2 {
     font-family: 'Cinzel', Georgia, serif;
@@ -270,19 +326,19 @@ button {
     line-height: 1.18;
     font-weight: 700;
     color: var(--akm-maroon-800);
-    margin: 18px 0 14px;
+    margin: 8px 0 10px;
   }
 
   p {
-    font-size: 1.02rem;
+    font-size: 1rem;
     color: var(--akm-ink-muted);
     margin: 0;
   }
 }
 
+/* Kept as a class name for the templates, but headings sit left like the body copy. */
 .akm-section-head--center {
-  margin-inline: auto;
-  text-align: center;
+  text-align: left;
 }
 
 /*
@@ -295,6 +351,7 @@ button {
  * permanently invisible.
  */
 .akm-rule {
+  display: none;
   width: 84px;
   height: 3px;
   border-radius: 3px;
@@ -331,9 +388,9 @@ button {
   align-items: center;
   justify-content: center;
   gap: 10px;
-  padding: 13px 28px;
+  padding: 12px 24px;
   border: 1px solid transparent;
-  border-radius: var(--akm-r-pill);
+  border-radius: var(--akm-r-md);
   font-size: 0.95rem;
   font-weight: 600;
   line-height: 1.2;
@@ -348,34 +405,9 @@ button {
     color var(--akm-t),
     border-color var(--akm-t);
 
-  /* A light sweeps across the button once on hover. */
-  &::after {
-    content: '';
-    position: absolute;
-    inset: 0 auto 0 -60%;
-    z-index: -1;
-    width: 45%;
-    transform: skewX(-22deg);
-    background: linear-gradient(
-      90deg,
-      transparent,
-      rgba(255, 255, 255, 0.32),
-      transparent
-    );
-    transition: left 0.55s var(--akm-ease);
-  }
-
-  &:hover::after {
-    left: 115%;
-  }
-
-  &:hover {
-    transform: translateY(-2px);
-  }
-
   /* A real press, not just a hover reset. */
   &:active {
-    transform: translateY(0) scale(0.975);
+    transform: translateY(1px);
     transition-duration: 0.06s;
   }
 
@@ -385,34 +417,24 @@ button {
     transform: none;
   }
 
-  &:disabled::after {
-    display: none;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .akm-btn::after {
-    display: none;
-  }
 }
 
 .akm-btn--primary {
-  background: var(--akm-grad-accent);
-  color: #442200;
-  box-shadow: var(--akm-shadow-accent);
+  background: var(--akm-accent-500);
+  color: #3a1c00;
 
   &:hover {
-    box-shadow: 0 18px 40px rgba(255, 152, 0, 0.42);
+    background: var(--akm-accent-400);
   }
 }
 
 .akm-btn--brand {
-  background: var(--akm-maroon-800);
+  background: var(--akm-fill-800);
   color: #fff;
   box-shadow: var(--akm-shadow-brand);
 
   &:hover {
-    background: var(--akm-maroon-700);
+    background: var(--akm-fill-700);
   }
 }
 
@@ -431,7 +453,6 @@ button {
   background: rgba(255, 255, 255, 0.1);
   border-color: var(--akm-border-on-dark);
   color: #fff;
-  backdrop-filter: blur(8px);
 
   &:hover {
     background: rgba(255, 255, 255, 0.19);
@@ -481,37 +502,15 @@ button {
   background: var(--akm-white);
   border: 1px solid var(--akm-border);
   border-radius: var(--akm-r-lg);
-  box-shadow: var(--akm-shadow-sm);
   overflow: hidden;
   transition:
-    transform var(--akm-t),
     box-shadow var(--akm-t),
     border-color var(--akm-t);
 }
 
-.akm-card--lift {
-  /* A gold hairline that wipes across the top edge on hover. */
-  &::before {
-    content: '';
-    position: absolute;
-    inset: 0 100% auto 0;
-    height: 3px;
-    z-index: 2;
-    background: var(--akm-grad-accent);
-    transition: inset-inline-end 0.45s var(--akm-ease);
-    pointer-events: none;
-  }
-
-  &:hover::before,
-  &:focus-within::before {
-    inset-inline-end: 0;
-  }
-}
-
 .akm-card--lift:hover {
-  transform: translateY(-6px);
-  box-shadow: var(--akm-shadow-lg);
-  border-color: rgba(255, 152, 0, 0.35);
+  border-color: var(--akm-border-strong);
+  box-shadow: var(--akm-shadow-md);
 }
 
 /* Media block with a zoom-on-hover image and a readable gradient scrim. */
@@ -526,10 +525,6 @@ button {
     object-fit: cover;
     transition: transform var(--akm-t-slow);
   }
-}
-
-.akm-card--lift:hover .akm-media img {
-  transform: scale(1.07);
 }
 
 .akm-scrim {
@@ -547,29 +542,27 @@ button {
   display: inline-flex;
   align-items: center;
   gap: 7px;
-  padding: 5px 14px;
-  border-radius: var(--akm-r-pill);
-  background: rgba(255, 152, 0, 0.14);
-  border: 1px solid rgba(255, 152, 0, 0.28);
+  padding: 3px 9px;
+  border-radius: var(--akm-r-sm);
+  background: rgba(255, 152, 0, 0.12);
+  border: 0;
   color: var(--akm-accent-600);
-  font-size: 0.74rem;
+  font-size: 0.72rem;
   font-weight: 600;
-  letter-spacing: 0.06em;
+  letter-spacing: 0.05em;
   text-transform: uppercase;
   white-space: nowrap;
 }
 
 .akm-chip--solid {
-  background: var(--akm-grad-accent);
-  border-color: transparent;
-  color: #442200;
+  background: var(--akm-accent-500);
+  color: #3a1c00;
 }
 
 .akm-chip--on-dark {
   background: rgba(0, 0, 0, 0.45);
   border-color: rgba(255, 255, 255, 0.25);
   color: #fff;
-  backdrop-filter: blur(6px);
 }
 
 /* ==========================================================================
@@ -584,8 +577,8 @@ button {
 }
 
 .akm-filter {
-  padding: 9px 20px;
-  border-radius: var(--akm-r-pill);
+  padding: 8px 16px;
+  border-radius: var(--akm-r-md);
   border: 1px solid var(--akm-border-strong);
   background: var(--akm-white);
   color: var(--akm-maroon-800);
@@ -602,19 +595,12 @@ button {
   &:hover {
     border-color: var(--akm-accent-500);
     color: var(--akm-accent-600);
-    transform: translateY(-1px);
-  }
-
-  &:active {
-    transform: scale(0.96);
-    transition-duration: 0.06s;
   }
 
   &[aria-pressed='true'] {
-    background: var(--akm-grad-brand);
+    background: var(--akm-fill-800);
     border-color: transparent;
     color: #fff;
-    box-shadow: var(--akm-shadow-brand);
   }
 }
 
@@ -658,12 +644,12 @@ button {
   &:focus {
     outline: none;
     border-color: var(--akm-accent-500);
-    box-shadow: 0 0 0 4px rgba(255, 152, 0, 0.16);
+    box-shadow: 0 0 0 2px rgba(255, 152, 0, 0.25);
   }
 
   &.is-invalid {
     border-color: var(--akm-maroon-600);
-    box-shadow: 0 0 0 4px rgba(165, 30, 39, 0.12);
+    box-shadow: 0 0 0 2px rgba(165, 30, 39, 0.15);
   }
 }
 
@@ -692,6 +678,10 @@ textarea.akm-input {
   background: rgba(255, 152, 0, 0.1);
   border: 1px solid rgba(255, 152, 0, 0.28);
   color: #7a4a00;
+}
+
+:root[data-theme='dark'] .akm-note--info {
+  color: #ffcf8a;
 }
 
 .akm-note--warn {
@@ -743,9 +733,7 @@ textarea.akm-input {
   justify-content: center;
   width: 100%;
   height: 100%;
-  background:
-    radial-gradient(circle at 30% 25%, rgba(255, 193, 7, 0.22), transparent 55%),
-    var(--akm-grad-brand);
+  background: var(--akm-fill-800);
   color: rgba(255, 255, 255, 0.9);
   text-align: center;
   padding: 18px;
@@ -764,23 +752,23 @@ textarea.akm-input {
 
 .akm-reveal {
   opacity: 0;
-  transform: translateY(24px);
+  transform: translateY(12px);
   transition:
-    opacity 0.66s var(--akm-ease),
-    transform 0.66s var(--akm-ease);
+    opacity 0.45s var(--akm-ease),
+    transform 0.45s var(--akm-ease);
   will-change: opacity, transform;
 }
 
 .akm-reveal--left {
-  transform: translateX(-28px);
+  transform: translateX(-12px);
 }
 
 .akm-reveal--right {
-  transform: translateX(28px);
+  transform: translateX(12px);
 }
 
 .akm-reveal--scale {
-  transform: scale(0.96);
+  transform: none;
 }
 
 .akm-reveal--fade {
@@ -869,6 +857,7 @@ textarea.akm-input {
    ========================================================================== */
 
 .akm-orb {
+  display: none;
   position: absolute;
   border-radius: 50%;
   filter: blur(70px);
@@ -911,8 +900,8 @@ section {
 }
 
 .section-title {
-  text-align: center;
-  margin-bottom: 56px;
+  text-align: left;
+  margin-bottom: 40px;
 
   span {
     @extend .akm-eyebrow;
@@ -922,14 +911,13 @@ section {
     font-family: 'Cinzel', Georgia, serif;
     font-size: clamp(1.9rem, 3.4vw, 2.85rem);
     color: var(--akm-maroon-800);
-    margin: 18px 0 14px;
+    margin: 8px 0 10px;
   }
 
   p {
-    font-size: 1.02rem;
+    font-size: 1rem;
     color: var(--akm-ink-muted);
     max-width: 700px;
-    margin-inline: auto;
   }
 }
 

@@ -40,6 +40,12 @@ export class ChatBox {
   readonly whatsappAvailable = this.whatsapp.isConfigured;
 
   readonly open = signal(false);
+
+  /** True while the assistant is "typing" its reply. */
+  readonly typing = signal(false);
+
+  /** The launcher pulses until the visitor opens the chat once. */
+  readonly nudge = signal(true);
   readonly messages = signal<ChatMessage[]>([
     {
       id: 0,
@@ -54,6 +60,7 @@ export class ChatBox {
   toggle(): void {
     this.open.update((isOpen) => !isOpen);
     if (this.open()) {
+      this.nudge.set(false);
       setTimeout(() => {
         this.scrollToLatest();
         this.input()?.nativeElement.focus();
@@ -72,15 +79,27 @@ export class ChatBox {
       return;
     }
 
+    if (this.typing()) {
+      return;
+    }
+
     const reply = this.assistant.reply(question);
     this.lastQuestion = question;
     this.draft = '';
-    this.messages.update((list) => [
-      ...list,
-      { id: list.length, from: 'visitor', text: question },
-      { id: list.length + 1, from: 'mandap', text: reply.text, link: reply.link },
-    ]);
+    this.messages.update((list) => [...list, { id: list.length, from: 'visitor', text: question }]);
+    this.typing.set(true);
     setTimeout(() => this.scrollToLatest());
+
+    // A short pause so the answer feels like someone typing, not a form reload.
+    const pause = 500 + Math.min(reply.text.length * 8, 700);
+    setTimeout(() => {
+      this.typing.set(false);
+      this.messages.update((list) => [
+        ...list,
+        { id: list.length, from: 'mandap', text: reply.text, link: reply.link },
+      ]);
+      setTimeout(() => this.scrollToLatest());
+    }, pause);
   }
 
   continueOnWhatsApp(): void {

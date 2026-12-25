@@ -27,7 +27,7 @@
   position: relative;
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 18px;
+  gap: 12px;
   margin: 0;
   padding: 0;
   list-style: none;
@@ -54,39 +54,16 @@
   border: 0;
   border-radius: var(--akm-r-md);
   background: var(--akm-surface-tint);
-  box-shadow: var(--akm-shadow-md);
   cursor: zoom-in;
   isolation: isolate;
-  transition:
-    transform 0.45s var(--akm-ease),
-    box-shadow 0.45s var(--akm-ease);
 
   app-safe-image {
     position: absolute;
     inset: 0;
-    transition: transform 0.9s var(--akm-ease);
-  }
-
-  /* A thin gold inner frame. */
-  &::after {
-    content: '';
-    position: absolute;
-    inset: 8px;
-    z-index: 2;
-    border: 1px solid rgba(243, 220, 174, 0.45);
-    border-radius: calc(var(--akm-r-md) - 6px);
-    pointer-events: none;
   }
 
   &:hover,
   &:focus-visible {
-    transform: translateY(-5px);
-    box-shadow: var(--akm-shadow-lg);
-
-    app-safe-image {
-      transform: scale(1.06);
-    }
-
     .tyg__zoom {
       opacity: 1;
       transform: none;
@@ -95,8 +72,7 @@
 }
 
 .tyg__cell--hero .tyg__tile {
-  border-radius: var(--akm-r-lg);
-  box-shadow: var(--akm-shadow-lg), 0 0 0 1px rgba(201, 154, 46, 0.25);
+  border-radius: var(--akm-r-md);
 }
 
 .tyg__shade {
@@ -120,7 +96,6 @@
   font-weight: 600;
   line-height: 1.25;
   text-align: left;
-  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.45);
 
   small {
     font-family: 'Poppins', system-ui, sans-serif;

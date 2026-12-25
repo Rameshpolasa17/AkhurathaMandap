@@ -23,7 +23,80 @@
   transition: transform var(--akm-t-fast);
 
   &:hover {
-    transform: scale(1.06);
+    transform: scale(1.08);
+  }
+
+  &:active {
+    transform: scale(0.94);
+  }
+
+  /* A ring that ripples out until the chat has been opened once. */
+  &--nudge {
+    animation: chatRing 2.4s ease-out infinite;
+  }
+
+  i {
+    display: inline-block;
+  }
+}
+
+.chat__icon-swap {
+  animation: chatIcon 0.35s var(--akm-ease);
+}
+
+@keyframes chatRing {
+  0% {
+    box-shadow: 0 0 0 0 rgba(122, 15, 20, 0.5);
+  }
+  70%,
+  100% {
+    box-shadow: 0 0 0 18px rgba(122, 15, 20, 0);
+  }
+}
+
+@keyframes chatIcon {
+  from {
+    opacity: 0;
+    transform: rotate(-90deg) scale(0.5);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes chatPanel {
+  from {
+    opacity: 0;
+    transform: translateY(16px) scale(0.92);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes chatMsg {
+  from {
+    opacity: 0;
+    transform: translateY(8px) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes chatDot {
+  0%,
+  60%,
+  100% {
+    opacity: 0.35;
+    transform: translateY(0);
+  }
+  30% {
+    opacity: 1;
+    transform: translateY(-4px);
   }
 }
 
@@ -39,6 +112,8 @@
   border-radius: var(--akm-r-lg);
   background: var(--akm-cream-soft);
   box-shadow: var(--akm-shadow-lg);
+  transform-origin: bottom right;
+  animation: chatPanel 0.32s var(--akm-ease);
 }
 
 .chat__head {
@@ -111,6 +186,8 @@
   background: var(--akm-white);
   box-shadow: var(--akm-shadow-sm);
   color: var(--akm-ink);
+  transform-origin: bottom left;
+  animation: chatMsg 0.3s var(--akm-ease);
 
   p {
     margin: 0;
@@ -130,8 +207,9 @@
 
 .chat__msg--visitor {
   align-self: flex-end;
+  transform-origin: bottom right;
   border-radius: var(--akm-r-md) var(--akm-r-md) 4px var(--akm-r-md);
-  background: var(--akm-maroon-800);
+  background: var(--akm-fill-800);
   color: var(--akm-on-dark);
 }
 
@@ -141,22 +219,31 @@
   display: flex;
   flex-shrink: 0;
   gap: 7px;
+  flex-wrap: wrap;
   padding: 0 16px 10px;
-  overflow-x: auto;
-  scrollbar-width: none;
 
   button {
     flex-shrink: 0;
     padding: 6px 12px;
     border: 1px solid var(--akm-border-strong);
-    border-radius: var(--akm-r-pill);
+    border-radius: var(--akm-r-md);
     background: var(--akm-white);
     font-size: 0.8rem;
     color: var(--akm-maroon-800);
     cursor: pointer;
+    animation: chatMsg 0.35s var(--akm-ease) both;
+    animation-delay: calc(0.12s + var(--i, 0) * 60ms);
+    transition:
+      background var(--akm-t-fast),
+      transform var(--akm-t-fast);
 
     &:hover {
       background: var(--akm-surface-tint);
+      transform: translateY(-2px);
+    }
+
+    &:active {
+      transform: scale(0.95);
     }
   }
 }
@@ -186,7 +273,7 @@
     height: 42px;
     border: 0;
     border-radius: 50%;
-    background: var(--akm-maroon-800);
+    background: var(--akm-fill-800);
     color: var(--akm-on-dark);
     cursor: pointer;
 
@@ -217,5 +304,28 @@
   .chat {
     right: 16px;
     bottom: 16px;
+  }
+}
+
+/* Three bouncing dots while the reply is "typed". */
+.chat__typing {
+  display: flex;
+  gap: 5px;
+  padding: 14px 16px;
+
+  span {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--akm-maroon-700);
+    animation: chatDot 1.1s ease-in-out infinite;
+
+    &:nth-child(2) {
+      animation-delay: 0.15s;
+    }
+
+    &:nth-child(3) {
+      animation-delay: 0.3s;
+    }
   }
 }

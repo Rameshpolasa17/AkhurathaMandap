@@ -1,7 +1,7 @@
 import { Component, inject } from '@angular/core';
 import { RouterLink } from '@angular/router';
 
-import { KIDS_ENABLED, SUPPORT_QR_ENABLED } from '@core/config/app.config';
+import { HOME_SECTIONS, KIDS_ENABLED, SUPPORT_QR_ENABLED } from '@core/config/app.config';
 import { PeopleService } from '@core/services/people.service';
 import { PersonCard, PeopleGrid } from '@shared/components/people-grid/people-grid';
 import { RevealOnScrollDirective } from '@shared/directives/reveal-on-scroll.directive';
@@ -60,6 +60,9 @@ export class Home {
 
   /** The Scan & Support QR section only renders while this is true. */
   readonly supportQrEnabled = SUPPORT_QR_ENABLED;
+
+  /** Which home sections are switched on — see HOME_SECTIONS. */
+  readonly show = HOME_SECTIONS;
 
   volunteers: PersonCard[] = [];
   committee: PersonCard[] = [];

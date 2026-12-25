@@ -29,8 +29,6 @@ export class Live {
     : null;
 
   readonly aartiTimes = [
-    { time: '6:30 AM', name: 'Kakad Aarti' },
-    { time: '12:00 PM', name: 'Madhyan Aarti' },
-    { time: '7:30 PM', name: 'Sandhya Aarti' },
+    { time: '7:30 PM', name: 'Ganga Harathi' },
   ];
 }

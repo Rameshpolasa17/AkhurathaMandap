@@ -29,6 +29,29 @@ export const KIDS_ENABLED = false;
 export const SUPPORT_QR_ENABLED = false;
 
 /**
+ * HOME PAGE SECTIONS.
+ *
+ * The home page had grown to fourteen stacked sections that repeated each
+ * other (the same Ganesh photos three times, events and schedule twice, the
+ * gallery and people already have their own pages). Sections set to false
+ * are kept off the home page only; their components, routes and pages are
+ * untouched. Flip a flag to true to bring a section back.
+ */
+export const HOME_SECTIONS = {
+  rajaFeature: false, // duplicates "This Year's Ganesh" directly below it
+  thisYearGanesh: true,
+  festivalIntro: false, // long marketing copy + highlight cards
+  announcements: true,
+  gangaHarathi: false, // more of the same photos; timings live on /festival-schedule
+  events: true,
+  schedule: true,
+  galleryPreview: false, // the /gallery page is one click away
+  sponsors: false, // empty placeholder until sponsors are confirmed; /sponsors page stays
+  people: false, // /committee and /volunteers cover this
+  messageForm: false, // /contact covers this
+} as const;
+
+/**
  * GANESH REVEAL — the evening darshan moment on the home page.
  *
  * All times are India time (IST, UTC+05:30 — India has no daylight saving, so

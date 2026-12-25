@@ -23,6 +23,21 @@
     </nav>
 
     <div class="hdr__actions">
+      <button
+        type="button"
+        class="hdr__theme"
+        [attr.aria-label]="themeService.theme() === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'"
+        [attr.title]="themeService.theme() === 'dark' ? 'Light mode' : 'Dark mode'"
+        (click)="themeService.toggle()"
+      >
+        <i
+          class="fa-solid"
+          [class.fa-sun]="themeService.theme() === 'dark'"
+          [class.fa-moon]="themeService.theme() !== 'dark'"
+          aria-hidden="true"
+        ></i>
+      </button>
+
       <a class="hdr__live" routerLink="/live">
         <span class="hdr__live-dot" aria-hidden="true"></span>
         Live
